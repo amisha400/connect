@@ -70,8 +70,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/connect-app:latest
-            ${{ secrets.DOCKER_USERNAME }}/connect-app:${{ github.sha }}
+            ${{ secrets.DOCKER_USERNAME }}/connet-app:latest
+            ${{ secrets.DOCKER_USERNAME }}/connet-app:${{ github.sha }}
 
   deploy:
     name: Deploy Application
