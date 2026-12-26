@@ -1,11 +1,18 @@
 services:
 
+  # Flask Backend
   backend:
     build: ./backend
     container_name: connect-backend
     ports:
       - "5001:5000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://connectuser:connectpass@db:5432/connectdb
+    depends_on:
+      db:
+        condition: service_healthy
 
+  # Frontend
   frontend:
     build: ./frontend
     container_name: connect-frontend
@@ -13,3 +20,22 @@ services:
       - "8080:80"
     depends_on:
       - backend
+
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: connect-database
+    environment:
+      POSTGRES_USER: connectuser
+      POSTGRES_PASSWORD: connectpass
+      POSTGRES_DB: connectdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U connectuser -d connectdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

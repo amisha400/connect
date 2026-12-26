@@ -1,3 +1,6 @@
+Flask
+Flask-SQLAlchemy
+psycopg[binary]
 blinker==1.9.0
 click==8.5.1
 Flask==3.1.3
