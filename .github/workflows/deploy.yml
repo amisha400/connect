@@ -1,0 +1,46 @@
+name: Docker Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connect-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Full Stack Application
+
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Docker
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Build and Deploy
+        run: |
+          docker compose up -d --build --remove-orphans
+
+      - name: Check Containers
+        run: |
+          docker compose ps
+
+      - name: Test Backend
+        run: |
+          curl --fail http://localhost:5001/api/health
+
+      - name: Test Frontend
+        run: |
+          curl --fail http://localhost:8080
